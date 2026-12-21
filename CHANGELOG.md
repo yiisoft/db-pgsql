@@ -8,6 +8,7 @@
 - Enh #489: Clarify return type of `phpTypecast()` methods for range columns (@Tigrov)
 - New #492: Add `getBounds()` method to range values (@Tigrov)
 - Bug #495: Add missed parameters for building expressions in `ArrayOverlapsBuilder` and `JsonOverlapsBuilder` classes (@Tigrov)
+- Security GHSA-vg8m-wx3q-gxx9: Bind range and multirange values as parameters to prevent SQL injection (@vjik)
 
 ## 2.0.1 February 07, 2026
 

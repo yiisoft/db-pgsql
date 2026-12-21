@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Yiisoft\Db\Pgsql\Expression\Builder;
 
+use Yiisoft\Db\Constant\DataType;
 use Yiisoft\Db\Expression\ExpressionBuilderInterface;
 use Yiisoft\Db\Expression\ExpressionInterface;
+use Yiisoft\Db\Expression\Value\Param;
 use Yiisoft\Db\Pgsql\Expression\MultiRangeValue;
 use Yiisoft\Db\QueryBuilder\QueryBuilderInterface;
 
@@ -31,6 +33,9 @@ final class MultiRangeValueBuilder implements ExpressionBuilderInterface
             ),
             $expression->ranges,
         );
-        return '\'{' . implode(',', $ranges) . '}\'';
+        return $this->queryBuilder->bindParam(
+            new Param('{' . implode(',', $ranges) . '}', DataType::STRING),
+            $params,
+        );
     }
 }

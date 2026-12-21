@@ -6,6 +6,7 @@ namespace Yiisoft\Db\Pgsql\Tests\Column;
 
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Yiisoft\Db\Exception\Exception;
 use Yiisoft\Db\Pgsql\Connection;
 use Yiisoft\Db\Pgsql\Expression\MultiRangeValue;
 use Yiisoft\Db\Pgsql\Expression\TsRangeValue;
@@ -116,6 +117,26 @@ final class TsMultiRangeColumnTest extends IntegrationTestCase
         $result = $db->select('col')->from('tbl_test')->where(['id' => 1])->withTypecasting()->one();
 
         $this->assertEquals($expected, $result['col']);
+    }
+
+    public function testMaliciousArrayValueIsBound(): void
+    {
+        $db = $this->prepareConnection();
+
+        $range = '["2024-01-01 10:00:00","2024-01-01 15:00:00"]';
+        $payload = $range . "}'), ('{" . $range;
+
+        try {
+            $db->createCommand()->insert('tbl_test', ['col' => [$payload]])->execute();
+            $this->fail('Expected the database to reject the malformed multirange literal.');
+        } catch (Exception $exception) {
+            $this->assertStringContainsString(
+                'malformed multirange literal',
+                $exception->getMessage(),
+            );
+        }
+
+        $this->assertSame(0, $db->select('id')->from('tbl_test')->count());
     }
 
     /**
