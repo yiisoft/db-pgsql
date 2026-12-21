@@ -10,17 +10,35 @@ All our packages have github actions by default, so you can test your [contribut
 
 For greater ease it is recommended to use docker containers.
 
-You can use the [docker-compose.yml](../docker-compose.yml) file with PostgreSQL 15
+You can use the [compose.yaml](../compose.yaml) file with PostgreSQL 19
 that is in the root of the package:
 
 ```shell
-docker-compose up -d
+docker compose up -d
+```
+
+Or via Make:
+
+```shell
+make up
+```
+
+To stop and remove the container:
+
+```shell
+docker compose down
+```
+
+Or via Make:
+
+```shell
+make down
 ```
 
 Or run container directly via command:
 
 ```shell
-docker run --rm --name yiisoft-db-pgsql-db -e POSTGRES_PASSWORD=root -e POSTGRES_USER=root -e POSTGRES_DB=yiitest -d -p 5432:5432 postgres:15
+docker run --rm --name yiisoft-db-pgsql-db -e POSTGRES_PASSWORD=root -e POSTGRES_USER=root -e POSTGRES_DB=yiitest -d -p 5432:5432 postgres:19
 ```
 
 If you're running Docker on Linux (in WSL also), you can create [tmpfs volume](https://docs.docker.com/storage/tmpfs/)
@@ -28,7 +46,7 @@ that persist database in the host memory and significantly speeds up the executi
 command argument for it:
 
 ```shell
---mount type=tmpfs,destination=/var/lib/postgresql/data
+--mount type=tmpfs,destination=/var/lib/postgresql
 ```
 
 DB must be accessible by address `127.0.0.1`. If you use PHP via docker container, run PHP container in network of DB
@@ -48,6 +66,12 @@ The package is tested with [PHPUnit](https://phpunit.de/). To run tests:
 
 ```shell
 vendor/bin/phpunit
+```
+
+Or via Make:
+
+```shell
+make test
 ```
 
 ## Mutation testing
