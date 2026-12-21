@@ -1,14 +1,14 @@
 # PostgreSQL driver for Yii Database Change Log
 
-## 2.0.2 under development
+## 2.1.0 December 21, 2026
 
-- Enh #482: Improve performance of `SqlParser::getNextPlaceholder()` method (@Tigrov)
-- Chg #483: Bump `yiisoft/db` version to `^2.0.1` (@vjik)
-- Bug #484: Fix building range-type column definitions (@Tigrov)
-- Enh #489: Clarify return type of `phpTypecast()` methods for range columns (@Tigrov)
-- New #492: Add `getBounds()` method to range values (@Tigrov)
-- Bug #495: Add missed parameters for building expressions in `ArrayOverlapsBuilder` and `JsonOverlapsBuilder` classes (@Tigrov)
 - Security GHSA-vg8m-wx3q-gxx9: Bind range and multirange values as parameters to prevent SQL injection (@vjik)
+- New #492: Add `getBounds()` method to range values (@Tigrov)
+- Chg #483: Bump `yiisoft/db` version to `^2.0.1` (@vjik)
+- Enh #482: Improve performance of `SqlParser::getNextPlaceholder()` method (@Tigrov)
+- Enh #489: Clarify return type of `phpTypecast()` methods for range columns (@Tigrov)
+- Bug #484: Fix building range-type column definitions (@Tigrov)
+- Bug #495: Add missed parameters for building expressions in `ArrayOverlapsBuilder` and `JsonOverlapsBuilder` classes (@Tigrov)
 
 ## 2.0.1 February 07, 2026
 
