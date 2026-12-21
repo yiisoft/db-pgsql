@@ -1,5 +1,9 @@
 # PostgreSQL driver for Yii Database Change Log
 
+## 2.1.1 under development
+
+- no changes in this release.
+
 ## 2.1.0 December 21, 2026
 
 - Security GHSA-vg8m-wx3q-gxx9: Bind range and multirange values as parameters to prevent SQL injection (@vjik)
