@@ -50,6 +50,13 @@ abstract class AbstractMultiRangeColumn extends AbstractColumn
         return new MultiRangeValue(...$ranges);
     }
 
+    /**
+     * @inheritDoc
+     *
+     * @return ExpressionInterface[]|null
+     *
+     * @psalm-return T[]|null
+     */
     public function phpTypecast(mixed $value): mixed
     {
         /**
