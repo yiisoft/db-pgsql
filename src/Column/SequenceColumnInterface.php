@@ -10,8 +10,6 @@ interface SequenceColumnInterface extends ColumnInterface
 {
     /**
      * Returns name of an associated sequence if column is auto incremental.
-     *
-     * @psalm-mutation-free
      */
     public function getSequenceName(): ?string;
 

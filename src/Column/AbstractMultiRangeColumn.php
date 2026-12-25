@@ -53,9 +53,9 @@ abstract class AbstractMultiRangeColumn extends AbstractColumn
     /**
      * @inheritDoc
      *
-     * @return ?ExpressionInterface[]
+     * @return ExpressionInterface[]|null
      *
-     * @psalm-return ?T[]
+     * @psalm-return T[]|null
      */
     public function phpTypecast(mixed $value): mixed
     {
@@ -80,7 +80,7 @@ abstract class AbstractMultiRangeColumn extends AbstractColumn
 
         $rangeColumn = $this->getRangeColumn();
 
-        /** @psalm-var T[] */
+        /** @var T[] */
         return array_map(
             $rangeColumn->phpTypecast(...),
             $matches[0],
@@ -88,7 +88,7 @@ abstract class AbstractMultiRangeColumn extends AbstractColumn
     }
 
     /**
-     * @psalm-return AbstractRangeColumn<T>
+     * @return AbstractRangeColumn<T>
      */
     abstract protected function getRangeColumn(): ColumnInterface;
 }

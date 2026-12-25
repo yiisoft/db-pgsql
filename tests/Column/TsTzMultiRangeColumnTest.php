@@ -140,7 +140,7 @@ final class TsTzMultiRangeColumnTest extends IntegrationTestCase
     }
 
     /**
-     * @psalm-param list<string> $values
+     * @param list<string> $values
      */
     private function prepareConnection(array $values = []): Connection
     {

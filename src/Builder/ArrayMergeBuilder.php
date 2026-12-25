@@ -24,14 +24,6 @@ use function is_string;
  */
 final class ArrayMergeBuilder extends MultiOperandFunctionBuilder
 {
-    /**
-     * Builds a SQL expression which merges arrays from the given {@see ArrayMerge} object.
-     *
-     * @param ArrayMerge $expression The expression to build.
-     * @param array $params The parameters to bind.
-     *
-     * @return string The SQL expression.
-     */
     protected function buildFromExpression(MultiOperandFunction $expression, array &$params): string
     {
         $typeHint = $this->buildTypeHint($expression->getType());

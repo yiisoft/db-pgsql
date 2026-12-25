@@ -18,7 +18,7 @@ final class Int4RangeValue implements ExpressionInterface
     /**
      * Returns the lower and upper bounds of a range, inclusive.
      *
-     * @psalm-return array{0: ?int, 1: ?int}
+     * @return array{0: ?int, 1: ?int}
      */
     public function getBounds(): array
     {

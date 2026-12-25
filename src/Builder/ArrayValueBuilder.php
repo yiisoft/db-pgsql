@@ -26,6 +26,8 @@ use function str_repeat;
 
 /**
  * Builds expressions for {@see ArrayValue} for PostgreSQL Server.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class ArrayValueBuilder extends AbstractArrayValueBuilder
 {
@@ -76,6 +78,9 @@ final class ArrayValueBuilder extends AbstractArrayValueBuilder
         return 'ARRAY[' . implode(',', $placeholders) . ']' . $typeHint;
     }
 
+    /**
+     * @param ParamsType $params
+     */
     private function buildNestedSubquery(QueryInterface $query, ?string $dbType, int $dimension, array &$params): string
     {
         [$sql, $params] = $this->queryBuilder->build($query, $params);
@@ -83,6 +88,10 @@ final class ArrayValueBuilder extends AbstractArrayValueBuilder
         return "ARRAY($sql)" . $this->getTypeHint($dbType, $dimension);
     }
 
+    /**
+     * @param iterable<mixed> $value
+     * @param ParamsType $params
+     */
     private function buildNestedValue(iterable $value, ?string &$dbType, ?ColumnInterface $column, int $dimension, array &$params): string
     {
         $placeholders = [];
@@ -90,7 +99,7 @@ final class ArrayValueBuilder extends AbstractArrayValueBuilder
         $isTypecastingEnabled = $column !== null && $queryBuilder->isTypecastingEnabled();
 
         if ($dimension > 1) {
-            /** @var iterable|null $item */
+            /** @var iterable<mixed>|null $item */
             foreach ($value as $item) {
                 if ($item === null) {
                     $placeholders[] = 'NULL';
@@ -181,10 +190,10 @@ final class ArrayValueBuilder extends AbstractArrayValueBuilder
     /**
      * Converts array values for use in a db query.
      *
-     * @param iterable $value The array or iterable object.
+     * @param iterable<mixed> $value The array or iterable object.
      * @param ColumnInterface $column The column instance to typecast values.
      *
-     * @return iterable Converted values.
+     * @return iterable<mixed> Converted values.
      */
     private function dbTypecast(iterable $value, ColumnInterface $column): iterable
     {

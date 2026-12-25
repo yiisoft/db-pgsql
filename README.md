@@ -15,8 +15,6 @@
 [![Code Coverage](https://codecov.io/gh/yiisoft/db-pgsql/branch/master/graph/badge.svg?token=UF9VERNMYU)](https://codecov.io/gh/yiisoft/db-pgsql)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyiisoft%2Fdb-pgsql%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/yiisoft/db-pgsql/master)
 [![static analysis](https://github.com/yiisoft/db-pgsql/workflows/static%20analysis/badge.svg)](https://github.com/yiisoft/db-pgsql/actions?query=workflow%3A%22static+analysis%22)
-[![type-coverage](https://shepherd.dev/github/yiisoft/db-pgsql/coverage.svg)](https://shepherd.dev/github/yiisoft/db-pgsql)
-[![psalm-level](https://shepherd.dev/github/yiisoft/db-pgsql/level.svg)](https://shepherd.dev/github/yiisoft/db-pgsql)
 
 PostgreSQL driver for [Yii Database](https://github.com/yiisoft/db) is a package for working with
 [PostgreSQL](https://www.postgresql.org/) databases in PHP. It includes a database connection class, a command

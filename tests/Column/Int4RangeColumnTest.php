@@ -80,7 +80,7 @@ final class Int4RangeColumnTest extends IntegrationTestCase
     }
 
     /**
-     * @psalm-param list<string> $values
+     * @param list<string> $values
      */
     private function prepareConnection(array $values = []): Connection
     {

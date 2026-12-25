@@ -13,7 +13,6 @@ final class ArrayLazyColumn extends AbstractArrayColumn
 {
     /**
      * @param string|null $value
-     * @psalm-suppress MoreSpecificImplementedParamType
      */
     public function phpTypecast(mixed $value): ?LazyArray
     {

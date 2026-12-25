@@ -19,7 +19,7 @@ final class NumRangeValue implements ExpressionInterface
     /**
      * Returns the lower and upper bounds of a range, inclusive.
      *
-     * @psalm-return array{0: int|float|null, 1: int|float|null}
+     * @return array{0: int|float|null, 1: int|float|null}
      */
     public function getBounds(): array
     {

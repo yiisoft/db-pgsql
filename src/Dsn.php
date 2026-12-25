@@ -20,9 +20,7 @@ final class Dsn implements Stringable
      * @param string $host The database host name or IP address.
      * @param string $databaseName The database name to connect to.
      * @param string $port The database port. Empty string if not set.
-     * @param string[] $options The database connection options. Default value to an empty array.
-     *
-     * @psalm-param array<string,string> $options
+     * @param array<string,string> $options The database connection options. Default value to an empty array.
      */
     public function __construct(
         public readonly string $driver = 'pgsql',

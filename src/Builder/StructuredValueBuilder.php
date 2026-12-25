@@ -17,6 +17,8 @@ use function implode;
 
 /**
  * Builds expressions for {@see StructuredValue} for PostgreSQL Server.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class StructuredValueBuilder extends AbstractStructuredValueBuilder
 {
@@ -37,7 +39,6 @@ final class StructuredValueBuilder extends AbstractStructuredValueBuilder
     protected function buildValue(array|object $value, StructuredValue $expression, array &$params): string
     {
         $value = $this->prepareValues($value, $expression);
-        /** @psalm-var string[] $placeholders */
         $placeholders = $this->buildPlaceholders($value, $expression, $params);
 
         return 'ROW(' . implode(',', $placeholders) . ')' . $this->getTypeHint($expression);
@@ -55,9 +56,11 @@ final class StructuredValueBuilder extends AbstractStructuredValueBuilder
     /**
      * Builds a placeholder array out of $expression value.
      *
-     * @param array $value The expression value.
+     * @param array<int|string, mixed> $value The expression value.
      * @param StructuredValue $expression The structured expression.
-     * @param array $params The binding parameters.
+     * @param ParamsType $params The binding parameters.
+     *
+     * @return string[]
      */
     private function buildPlaceholders(array $value, StructuredValue $expression, array &$params): array
     {
@@ -69,7 +72,6 @@ final class StructuredValueBuilder extends AbstractStructuredValueBuilder
 
         $placeholders = [];
 
-        /** @psalm-var int|string $columnName */
         foreach ($value as $columnName => $item) {
             if (isset($columns[$columnName])) {
                 $item = $columns[$columnName]->dbTypecast($item);

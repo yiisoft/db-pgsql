@@ -25,14 +25,6 @@ final class JsonValueBuilder implements ExpressionBuilderInterface
         $this->baseValueBuilder = new BaseJsonValueBuilder($queryBuilder);
     }
 
-    /**
-     * The Method builds the raw SQL from the $expression that won't be additionally escaped or quoted.
-     *
-     * @param JsonValue $expression The expression to build.
-     * @param array $params The binding parameters.
-     *
-     * @return string The raw SQL that won't be additionally escaped or quoted.
-     */
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
         $statement = $this->baseValueBuilder->build($expression, $params);

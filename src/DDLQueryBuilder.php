@@ -79,7 +79,6 @@ final class DDLQueryBuilder extends AbstractDDLQueryBuilder
      */
     public function checkIntegrity(string $schema = '', string $table = '', bool $check = true): string
     {
-        /** @psalm-var Schema $schemaInstance */
         $schemaInstance = $this->schema;
         $enable = $check ? 'ENABLE' : 'DISABLE';
         $schema = $schema ?: $schemaInstance->getDefaultSchema();
@@ -94,7 +93,6 @@ final class DDLQueryBuilder extends AbstractDDLQueryBuilder
         $tableNames = array_diff($tableNames, $viewNames);
         $command = '';
 
-        /** @psalm-var string[] $tableNames */
         foreach ($tableNames as $tableName) {
             $tableName = $this->quoter->quoteTableName("$schema.$tableName");
             $command .= "ALTER TABLE $tableName $enable TRIGGER ALL; ";

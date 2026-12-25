@@ -11,9 +11,6 @@ trait SequenceColumnTrait
      */
     protected ?string $sequenceName = null;
 
-    /**
-     * @psalm-mutation-free
-     */
     public function getSequenceName(): ?string
     {
         return $this->sequenceName;

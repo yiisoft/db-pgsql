@@ -12,12 +12,11 @@ use function is_string;
 
 /**
  * Builds expressions for {@see CaseX}.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class CaseXBuilder extends \Yiisoft\Db\Expression\Statement\Builder\CaseXBuilder
 {
-    /**
-     * @param CaseX $expression The `CASE` expression to build.
-     */
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
         $sql = 'CASE';
@@ -41,6 +40,9 @@ final class CaseXBuilder extends \Yiisoft\Db\Expression\Statement\Builder\CaseXB
         return $sql . ' END';
     }
 
+    /**
+     * @param ParamsType $params
+     */
     private function buildCaseValueWithTypeHint(mixed $value, string $typeHint, array &$params): string
     {
         $builtValue = $this->buildCaseValue($value, $params);
@@ -48,6 +50,9 @@ final class CaseXBuilder extends \Yiisoft\Db\Expression\Statement\Builder\CaseXB
         return $typeHint !== '' ? "($builtValue)$typeHint" : $builtValue;
     }
 
+    /**
+     * @param ParamsType $params
+     */
     private function buildConditionWithTypeHint(mixed $condition, string $typeHint, array &$params): string
     {
         $builtCondition = $this->buildCondition($condition, $params);
