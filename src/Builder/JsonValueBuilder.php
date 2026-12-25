@@ -15,8 +15,6 @@ use Yiisoft\Db\QueryBuilder\QueryBuilderInterface;
  * Builds expressions for {@see `Yiisoft\Db\Expression\Value\JsonValue`} for PostgreSQL Server.
  *
  * @implements ExpressionBuilderInterface<JsonValue>
- *
- * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class JsonValueBuilder implements ExpressionBuilderInterface
 {
