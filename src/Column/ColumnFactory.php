@@ -26,7 +26,7 @@ final class ColumnFactory extends AbstractColumnFactory
      *
      * @inheritdoc
      */
-    protected const TYPE_MAP = [
+    protected const TYPE_MAP = [ // @phpstan-ignore classConstant.phpDocType
         'bool' => ColumnType::BOOLEAN,
         'boolean' => ColumnType::BOOLEAN,
         'bit' => ColumnType::BIT,
@@ -199,7 +199,6 @@ final class ColumnFactory extends AbstractColumnFactory
      */
     private function initializeStructuredDefaultValue(StructuredColumn $column): void
     {
-        /** @psalm-var array|null $defaultValue */
         $defaultValue = $column->getDefaultValue();
 
         if (is_array($defaultValue)) {

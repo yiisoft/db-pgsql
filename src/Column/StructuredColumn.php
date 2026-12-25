@@ -13,7 +13,8 @@ final class StructuredColumn extends AbstractStructuredColumn
 {
     /**
      * @param string|null $value
-     * @psalm-suppress MoreSpecificImplementedParamType
+     *
+     * @return mixed[]|null
      */
     public function phpTypecast(mixed $value): ?array
     {

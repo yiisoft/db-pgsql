@@ -24,11 +24,6 @@ final class JsonOverlapsBuilder implements ExpressionBuilderInterface
         private readonly QueryBuilderInterface $queryBuilder,
     ) {}
 
-    /**
-     * Build SQL for {@see JsonOverlaps}.
-     *
-     * @param JsonOverlaps $expression The {@see JsonOverlaps} to be built.
-     */
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
         $column = $expression->column instanceof ExpressionInterface
@@ -37,8 +32,7 @@ final class JsonOverlapsBuilder implements ExpressionBuilderInterface
         $values = $expression->values;
 
         if ($values instanceof JsonValue) {
-            /** @psalm-suppress MixedArgument */
-            $values = new ArrayValue($values->value);
+            $values = new ArrayValue($values->value); // @phpstan-ignore argument.type
         } elseif (!$values instanceof ExpressionInterface) {
             $values = new ArrayValue($values);
         }

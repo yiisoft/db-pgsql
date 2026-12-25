@@ -69,26 +69,26 @@ final class PdoCommandTest extends CommonPdoCommandTest
 
         $this->assertSame($sql, $command->getSql());
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::queryOne']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::queryOne']));
         $command->queryOne();
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::queryAll']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::queryAll']));
         $command->queryAll();
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::queryColumn']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::queryColumn']));
         $command->queryColumn();
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::queryScalar']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::queryScalar']));
         $command->queryScalar();
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::query']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::query']));
         $command->query();
 
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::execute']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::execute']));
         $command->execute();
 
         $sql = 'INSERT INTO "customer" ("name", "email") VALUES (\'test\', \'email@email\') RETURNING "id"';
-        $command->setLogger($this->createQueryLogger($sql, ['Yiisoft\Db\Driver\Pdo\AbstractPdoCommand::insertReturningPks']));
+        $command->setLogger($this->createQueryLogger($sql, [AbstractPdoCommand::class . '::insertReturningPks']));
         $command->insertReturningPks('{{%customer}}', ['name' => 'test', 'email' => 'email@email']);
     }
 }

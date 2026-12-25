@@ -88,7 +88,6 @@ final class ColumnDefinitionBuilder extends AbstractColumnDefinitionBuilder
             return '';
         }
 
-        /** @psalm-suppress PossiblyNullArgument */
         return ' COLLATE ' . $this->queryBuilder->getQuoter()->quoteColumnName($column->getCollation());
     }
 
@@ -96,8 +95,7 @@ final class ColumnDefinitionBuilder extends AbstractColumnDefinitionBuilder
     {
         $dbType = $column->getDbType();
 
-        /** @psalm-suppress DocblockTypeContradiction */
-        return match ($dbType) {
+        return match ($dbType) { // @phpstan-ignore return.type
             default => $dbType,
             null => match ($column->getType()) {
                 ColumnType::BOOLEAN => 'boolean',

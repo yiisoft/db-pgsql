@@ -18,6 +18,6 @@ final class Command extends AbstractPdoCommand
         SELECT datname FROM pg_database WHERE datistemplate = false AND datname NOT IN ('postgres', 'template0', 'template1')
         SQL;
 
-        return $this->setSql($sql)->queryColumn();
+        return $this->setSql($sql)->queryColumn(); // @phpstan-ignore return.type
     }
 }

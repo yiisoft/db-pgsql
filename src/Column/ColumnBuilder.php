@@ -22,7 +22,6 @@ final class ColumnBuilder extends \Yiisoft\Db\Schema\Column\ColumnBuilder
     {
         $className = BitColumnInternal::className($size);
 
-        /** @psalm-suppress UnsafeInstantiation */
         return new $className(ColumnType::BIT, size: $size);
     }
 

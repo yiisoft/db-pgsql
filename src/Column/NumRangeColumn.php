@@ -13,7 +13,7 @@ use Yiisoft\Db\Schema\Column\DoubleColumn;
  */
 final class NumRangeColumn extends AbstractRangeColumn
 {
-    protected const DEFAULT_TYPE = PgsqlColumnType::NUMRANGE;
+    protected const DEFAULT_TYPE = PgsqlColumnType::NUMRANGE; // @phpstan-ignore classConstant.phpDocType
 
     public function phpTypecast(mixed $value): ?NumRangeValue
     {

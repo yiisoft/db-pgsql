@@ -56,9 +56,7 @@ abstract class AbstractRangeColumn extends AbstractColumn
     /**
      * @inheritDoc
      *
-     * @return ?ExpressionInterface
-     *
-     * @psalm-return ?T
+     * @return ?T
      */
     public function phpTypecast(mixed $value): mixed
     {
@@ -88,7 +86,7 @@ abstract class AbstractRangeColumn extends AbstractColumn
     /**
      * @throws NotSupportedException
      *
-     * @psalm-return T
+     * @return T
      */
     abstract protected function createRangeValue(
         ?string $lower,

@@ -20,9 +20,7 @@ final class StructuredParser
      *
      * @param string $value Value to parse.
      *
-     * @return (string|null)[]|null Parsed value.
-     *
-     * @psalm-return non-empty-list<null|string>|null
+     * @return non-empty-list<null|string>|null Parsed value.
      */
     public function parse(string $value): ?array
     {
@@ -38,9 +36,7 @@ final class StructuredParser
      *
      * @param string $value String to parse.
      *
-     * @return (string|null)[] Parsed value.
-     *
-     * @psalm-return non-empty-list<null|string>
+     * @return non-empty-list<null|string> Parsed value.
      */
     private function parseComposite(string $value): array
     {
@@ -63,6 +59,8 @@ final class StructuredParser
     private function parseQuotedString(string $value, int &$i): string
     {
         preg_match('/(?>[^"\\\\]+|\\\\.)*/', $value, $matches, 0, $i + 1);
+        /** @var array{0: string} $matches */
+
         $i += strlen($matches[0]) + 2;
 
         return stripslashes($matches[0]);

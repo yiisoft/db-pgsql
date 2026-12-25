@@ -13,7 +13,7 @@ use Yiisoft\Db\Schema\Column\ColumnInterface;
  */
 final class Int4MultiRangeColumn extends AbstractMultiRangeColumn
 {
-    protected const DEFAULT_TYPE = PgsqlColumnType::INT4MULTIRANGE;
+    protected const DEFAULT_TYPE = PgsqlColumnType::INT4MULTIRANGE; // @phpstan-ignore classConstant.phpDocType
 
     protected function getRangeColumn(): ColumnInterface
     {

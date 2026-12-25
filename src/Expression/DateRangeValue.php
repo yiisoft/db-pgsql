@@ -19,7 +19,7 @@ final class DateRangeValue implements ExpressionInterface
     /**
      * Returns the lower and upper bounds of a range, inclusive.
      *
-     * @psalm-return array{0: ?DateTimeImmutable, 1: ?DateTimeImmutable}
+     * @return array{0: ?DateTimeImmutable, 1: ?DateTimeImmutable}
      */
     public function getBounds(): array
     {
