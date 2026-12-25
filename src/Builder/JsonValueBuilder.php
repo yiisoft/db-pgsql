@@ -15,6 +15,8 @@ use Yiisoft\Db\QueryBuilder\QueryBuilderInterface;
  * Builds expressions for {@see `Yiisoft\Db\Expression\Value\JsonValue`} for PostgreSQL Server.
  *
  * @implements ExpressionBuilderInterface<JsonValue>
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class JsonValueBuilder implements ExpressionBuilderInterface
 {
@@ -25,14 +27,6 @@ final class JsonValueBuilder implements ExpressionBuilderInterface
         $this->baseValueBuilder = new BaseJsonValueBuilder($queryBuilder);
     }
 
-    /**
-     * The Method builds the raw SQL from the $expression that won't be additionally escaped or quoted.
-     *
-     * @param JsonValue $expression The expression to build.
-     * @param array $params The binding parameters.
-     *
-     * @return string The raw SQL that won't be additionally escaped or quoted.
-     */
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
         $statement = $this->baseValueBuilder->build($expression, $params);

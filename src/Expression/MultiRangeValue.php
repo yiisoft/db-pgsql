@@ -9,8 +9,7 @@ use Yiisoft\Db\Expression\ExpressionInterface;
 final class MultiRangeValue implements ExpressionInterface
 {
     /**
-     * @var array $ranges
-     * @psalm-var array<string|ExpressionInterface> $ranges
+     * @var (string|ExpressionInterface)[]
      */
     public readonly array $ranges;
 

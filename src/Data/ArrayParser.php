@@ -20,9 +20,7 @@ final class ArrayParser
      *
      * @param string $value String to parse.
      *
-     * @return (array|string|null)[]|null Parsed value.
-     *
-     * @psalm-return list<array|string|null>|null
+     * @return list<mixed[]|string|null>|null Parsed value.
      */
     public function parse(string $value): ?array
     {
@@ -37,9 +35,7 @@ final class ArrayParser
      * @param string $value String to parse.
      * @param int $i parse starting position.
      *
-     * @return (array|string|null)[] Parsed value.
-     *
-     * @psalm-return list<array|string|null>
+     * @return list<mixed[]|string|null> Parsed value.
      */
     private function parseArray(string $value, int &$i = 0): array
     {
@@ -69,6 +65,8 @@ final class ArrayParser
     private function parseQuotedString(string $value, int &$i): string
     {
         preg_match('/(?>[^"\\\\]+|\\\\.)*/', $value, $matches, 0, $i + 1);
+        /** @var array{0: string} $matches */
+
         $i += strlen($matches[0]) + 2;
 
         return stripslashes($matches[0]);

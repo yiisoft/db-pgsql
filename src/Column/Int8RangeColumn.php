@@ -12,7 +12,7 @@ use Yiisoft\Db\Pgsql\Expression\Int8RangeValue;
  */
 final class Int8RangeColumn extends AbstractRangeColumn
 {
-    protected const DEFAULT_TYPE = PgsqlColumnType::INT8RANGE;
+    protected const DEFAULT_TYPE = PgsqlColumnType::INT8RANGE; // @phpstan-ignore classConstant.phpDocType
 
     public function phpTypecast(mixed $value): ?Int8RangeValue
     {

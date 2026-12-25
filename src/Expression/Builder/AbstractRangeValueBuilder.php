@@ -51,6 +51,8 @@ abstract class AbstractRangeValueBuilder implements ExpressionBuilderInterface
     private function prepareBoundValue(mixed $value, ColumnInterface $boundColumn): string
     {
         $value = $boundColumn->dbTypecast($value);
+
+        /** @var string|null $value */
         if ($value === null) {
             return '';
         }

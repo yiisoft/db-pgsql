@@ -22,7 +22,7 @@ final class BitColumnInternal
 {
     final private function __construct() {}
 
-    /** @psalm-return class-string<BitColumn|BigBitColumn> */
+    /** @return class-string<BitColumn|BigBitColumn> */
     public static function className(?int $size): string
     {
         return !empty($size) && ($size > 63 || PHP_INT_SIZE !== 8 && $size > 31)
@@ -30,7 +30,6 @@ final class BitColumnInternal
             : BitColumn::class;
     }
 
-    /** @psalm-suppress RedundantCast */
     public static function dbTypecast(mixed $value, ?int $size): string|ExpressionInterface|null
     {
         return match (gettype($value)) {
@@ -38,7 +37,7 @@ final class BitColumnInternal
             'NULL' => null,
             'boolean' => self::addZero($value ? '1' : '0', $size),
             'string' => $value === '' ? null : $value,
-            default => $value instanceof ExpressionInterface ? $value : (string) $value,
+            default => $value instanceof ExpressionInterface ? $value : (string) $value, // @phpstan-ignore cast.string
         };
     }
 

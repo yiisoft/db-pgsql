@@ -13,7 +13,7 @@ use Yiisoft\Db\Schema\Column\DateTimeColumn;
  */
 final class TsTzRangeColumn extends AbstractRangeColumn
 {
-    protected const DEFAULT_TYPE = PgsqlColumnType::TSTZRANGE;
+    protected const DEFAULT_TYPE = PgsqlColumnType::TSTZRANGE; // @phpstan-ignore classConstant.phpDocType
 
     public function phpTypecast(mixed $value): ?TsTzRangeValue
     {

@@ -22,7 +22,7 @@ final class Int8RangeValue implements ExpressionInterface
     /**
      * Returns the lower and upper bounds of a range, inclusive.
      *
-     * @psalm-return array{0: int|string|null, 1: int|string|null}
+     * @return array{0: int|string|null, 1: int|string|null}
      */
     public function getBounds(): array
     {

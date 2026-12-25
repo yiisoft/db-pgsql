@@ -2,7 +2,7 @@
 
 ## 2.1.1 under development
 
-- no changes in this release.
+- Chg #511: Replace Psalm with PHPStan (@vjik)
 
 ## 2.1.0 December 21, 2026
 
