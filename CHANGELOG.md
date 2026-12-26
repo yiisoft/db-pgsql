@@ -1,8 +1,13 @@
 # PostgreSQL driver for Yii Database Change Log
 
-## 2.1.1 under development
+## 2.1.2 under development
+
+- no changes in this release.
+
+## 2.1.1 December 26, 2026
 
 - Chg #511: Replace Psalm with PHPStan (@vjik)
+- Enh #512: Add PHP 8.6 support (@vjik)
 
 ## 2.1.0 December 21, 2026
 
