@@ -24,7 +24,7 @@ Driver supports PostgreSQL 9 or higher.
 
 ## Requirements
 
-- PHP 8.1 - 8.5.
+- PHP 8.1 - 8.6.
 - `pdo_pgsql` PHP extension.
 
 ## Installation

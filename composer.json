@@ -31,7 +31,7 @@
         }
     ],
     "require": {
-        "php": "8.1 - 8.5",
+        "php": "8.1 - 8.6",
         "ext-pdo": "*",
         "ext-pdo_pgsql": "*",
         "yiisoft/db": "^2.0.1"
